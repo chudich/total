@@ -9,23 +9,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Bảng màu lấy cảm hứng từ tranh Phục Hưng trên nền sáng */
-      --bg-canvas: #f2ebe0;          /* Nền vải lanh cổ */
-      --bg-panel: #fbf7f0;           /* Nền giấy ngà */
-      --bg-card: #fffdf9;            /* Nền thẻ sáng */
-      --bg-rail: #e9dfd0;            /* Thanh rail OTT bên trái */
+      --bg-canvas: #f2ebe0;
+      --bg-panel: #fbf7f0;
+      --bg-card: #fffdf9;
+      --bg-rail: #e9dfd0;
       --bg-hover: #efe6d5;
       --bg-active: #e4d6bd;
 
-      --ink-primary: #2d251e;        /* Mực nâu đậm */
-      --ink-secondary: #685b4c;      /* Mực xám ấm */
+      --ink-primary: #2d251e;
+      --ink-secondary: #685b4c;
       --ink-muted: #938472;
 
-      --gold: #b89146;               /* Vàng đồng cổ */
+      --gold: #b89146;
       --gold-soft: #d9c396;
-      --ultramarine: #284b6e;        /* Xanh lam Phục Hưng */
-      --burgundy: #7d3230;           /* Đỏ đất / rượu vang */
-      --sage: #4a6354;               /* Xanh ô-liu trầm */
+      --ultramarine: #284b6e;
+      --burgundy: #7d3230;
 
       --border-subtle: rgba(138, 114, 77, 0.22);
       --border-gold: rgba(184, 145, 70, 0.55);
@@ -40,11 +38,7 @@
       --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -57,7 +51,6 @@
       overflow: hidden;
     }
 
-    /* Khung ứng dụng chính kiểu OTT */
     .app-shell {
       display: grid;
       grid-template-columns: 74px 310px 1fr;
@@ -70,7 +63,6 @@
       border-right: 1px solid var(--border-subtle);
     }
 
-    /* 1. Thanh Rail trái cùng (giống Zalo/WhatsApp/WeChat) */
     .ott-rail {
       background: var(--bg-rail);
       border-right: 1px solid var(--border-subtle);
@@ -83,224 +75,91 @@
     }
 
     .brand-seal {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      width: 46px; height: 46px; border-radius: 50%;
       border: 2px solid var(--gold);
       background: linear-gradient(145deg, #fffdf9, #e7d8be);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.35rem;
+      display: grid; place-items: center;
+      font-family: var(--font-serif); font-weight: 700; font-size: 1.35rem;
       color: var(--burgundy);
       box-shadow: 0 3px 10px rgba(125, 50, 48, 0.16);
-      margin-bottom: 10px;
-      cursor: pointer;
+      margin-bottom: 10px; cursor: pointer;
     }
 
     .rail-nav {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      overflow-y: auto;
-      padding: 4px 0;
-      flex: 1;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px; width: 100%; overflow-y: auto; padding: 4px 0; flex: 1;
     }
 
     .rail-btn {
-      position: relative;
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 1.25rem;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      position: relative; width: 46px; height: 46px; border-radius: 14px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--ink-secondary); font-size: 1.25rem;
+      display: grid; place-items: center; cursor: pointer; transition: all 0.2s ease;
     }
 
-    .rail-btn:hover {
-      background: var(--bg-hover);
-      color: var(--ink-primary);
-    }
-
+    .rail-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
     .rail-btn.active {
-      background: var(--bg-card);
-      color: var(--ultramarine);
-      border-color: var(--border-gold);
-      box-shadow: 0 3px 10px rgba(61, 46, 28, 0.1);
+      background: var(--bg-card); color: var(--ultramarine);
+      border-color: var(--border-gold); box-shadow: 0 3px 10px rgba(61, 46, 28, 0.1);
     }
-
     .rail-btn.active::before {
-      content: "";
-      position: absolute;
-      left: -14px;
-      width: 4px;
-      height: 24px;
-      border-radius: 0 4px 4px 0;
-      background: var(--gold);
+      content: ""; position: absolute; left: -14px; width: 4px; height: 24px;
+      border-radius: 0 4px 4px 0; background: var(--gold);
     }
 
     .rail-footer {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
-      width: 70%;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); width: 70%;
     }
 
-    /* 2. Cột danh sách mục Dụng Sự (giống danh sách chat OTT) */
     .sidebar {
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
+      background: var(--bg-panel); border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; min-height: 0;
     }
 
     .sidebar-header {
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 18px 14px; border-bottom: 1px solid var(--border-subtle);
       background: linear-gradient(180deg, rgba(255,253,249,0.9), rgba(251,247,240,0.85));
     }
 
-    .app-title {
-      font-family: var(--font-serif);
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      letter-spacing: 0.3px;
-      line-height: 1.1;
-    }
+    .app-title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+    .app-subtitle { font-size: 0.78rem; color: var(--ink-muted); margin-top: 4px; font-style: italic; }
 
-    .app-subtitle {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 4px;
-      font-style: italic;
-    }
-
-    .search-box {
-      margin-top: 14px;
-      position: relative;
-    }
-
+    .search-box { margin-top: 14px; position: relative; }
     .search-box input {
-      width: 100%;
-      padding: 9px 14px 9px 36px;
-      border-radius: 20px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      color: var(--ink-primary);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%; padding: 9px 14px 9px 36px; border-radius: 20px;
+      border: 1px solid var(--border-subtle); background: var(--bg-card);
+      font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-primary); outline: none;
     }
-
-    .search-box input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(184, 145, 70, 0.14);
-    }
-
+    .search-box input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 145, 70, 0.14); }
     .search-box .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      pointer-events: none;
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 0.9rem; color: var(--ink-muted); pointer-events: none;
     }
 
-    .category-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .category-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
     .category-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 12px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
+      display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+      border-radius: var(--radius-md); cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
     }
-
-    .category-item:hover {
-      background: var(--bg-hover);
-    }
-
-    .category-item.active {
-      background: var(--bg-active);
-      border-color: var(--border-gold);
-    }
+    .category-item:hover { background: var(--bg-hover); }
+    .category-item.active { background: var(--bg-active); border-color: var(--border-gold); }
 
     .cat-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1.5px solid var(--gold-soft);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(61, 46, 28, 0.08);
+      width: 44px; height: 44px; border-radius: 50%; background: var(--bg-card);
+      border: 1.5px solid var(--gold-soft); display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0;
     }
-
-    .cat-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cat-name {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--ink-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cat-desc {
-      font-size: 0.78rem;
-      color: var(--ink-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
+    .cat-info { flex: 1; min-width: 0; }
+    .cat-name { font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-desc { font-size: 0.78rem; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .cat-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--ultramarine);
-      background: rgba(40, 75, 110, 0.09);
-      border: 1px solid rgba(40, 75, 110, 0.16);
-      padding: 2px 8px;
-      border-radius: 12px;
+      font-size: 0.72rem; font-weight: 600; color: var(--ultramarine);
+      background: rgba(40, 75, 110, 0.09); border: 1px solid rgba(40, 75, 110, 0.16);
+      padding: 2px 8px; border-radius: 12px;
     }
 
-    /* 3. Khung nội dung chính (như cửa sổ trò chuyện OTT) */
     .main-stage {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
+      display: flex; flex-direction: column; min-height: 0;
       background-color: #f7f1e6;
       background-image:
         linear-gradient(rgba(255, 252, 245, 0.72), rgba(244, 236, 222, 0.78)),
@@ -309,339 +168,103 @@
     }
 
     .stage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 24px;
-      background: rgba(255, 253, 249, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-subtle);
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 24px; background: rgba(255, 253, 249, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap;
     }
-
-    .stage-title-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
+    .stage-title-group { display: flex; align-items: center; gap: 14px; }
     .mobile-menu-btn {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      font-size: 1.15rem;
-      cursor: pointer;
+      display: none; width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-card); font-size: 1.15rem; cursor: pointer;
     }
-
     .stage-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: var(--bg-panel);
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
-      box-shadow: 0 3px 8px rgba(61, 46, 28, 0.1);
+      width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold);
+      background: var(--bg-panel); display: grid; place-items: center; font-size: 1.4rem;
     }
+    .stage-heading { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700; line-height: 1.1; }
+    .stage-meta { font-size: 0.8rem; color: var(--ink-secondary); margin-top: 2px; }
+    .stage-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .stage-heading {
-      font-family: var(--font-serif);
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.1;
-    }
-
-    .stage-meta {
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-      margin-top: 2px;
-    }
-
-    .stage-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Công tắc mở tab mới */
     .toggle-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 20px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-      cursor: pointer;
-      user-select: none;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border-radius: 20px; background: var(--bg-panel); border: 1px solid var(--border-subtle);
+      font-size: 0.8rem; color: var(--ink-secondary); cursor: pointer; user-select: none;
     }
-
-    .toggle-pill input {
-      accent-color: var(--ultramarine);
-      width: 15px;
-      height: 15px;
-      cursor: pointer;
-    }
+    .toggle-pill input { accent-color: var(--ultramarine); width: 15px; height: 15px; cursor: pointer; }
 
     .view-switch {
-      display: inline-flex;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 3px;
+      display: inline-flex; background: var(--bg-panel);
+      border: 1px solid var(--border-subtle); border-radius: 10px; padding: 3px;
     }
-
     .view-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      padding: 5px 11px;
-      border-radius: 7px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
+      border: none; background: transparent; color: var(--ink-secondary);
+      padding: 5px 11px; border-radius: 7px; font-size: 0.8rem; font-weight: 500; cursor: pointer;
     }
+    .view-btn.active { background: var(--bg-card); color: var(--ink-primary); box-shadow: 0 2px 6px rgba(61, 46, 28, 0.08); }
 
-    .view-btn.active {
-      background: var(--bg-card);
-      color: var(--ink-primary);
-      box-shadow: 0 2px 6px rgba(61, 46, 28, 0.08);
-    }
-
-    /* Vùng hiển thị các link / icon / avatar */
-    .stage-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px;
-    }
-
+    .stage-content { flex: 1; overflow-y: auto; padding: 24px; }
     .gallery-intro {
-      margin-bottom: 18px;
-      padding: 12px 16px;
-      border-left: 3px solid var(--gold);
-      background: rgba(255, 253, 249, 0.72);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-size: 0.86rem;
-      color: var(--ink-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 18px; padding: 12px 16px; border-left: 3px solid var(--gold);
+      background: rgba(255, 253, 249, 0.72); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.86rem; color: var(--ink-secondary);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-
     .gallery-intro code {
-      background: rgba(184, 145, 70, 0.14);
-      color: var(--burgundy);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.8rem;
+      background: rgba(184, 145, 70, 0.14); color: var(--burgundy);
+      padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;
     }
 
-    /* Dạng Lưới (Gallery Cards - cảm giác tranh đóng khung Phục Hưng) */
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 18px;
-    }
-
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 18px; }
     .link-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      text-decoration: none;
-      color: inherit;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px 14px 16px;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      overflow: hidden;
+      position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+      text-decoration: none; color: inherit; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 20px 14px 16px; box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; overflow: hidden;
     }
-
     .link-card::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(184, 145, 70, 0.22);
-      border-radius: 12px;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 5px; border: 1px solid rgba(184, 145, 70, 0.22);
+      border-radius: 12px; pointer-events: none;
     }
-
-    .link-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      box-shadow: var(--shadow-hover);
-    }
+    .link-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: var(--shadow-hover); }
 
     .avatar-frame {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      padding: 3px;
+      width: 82px; height: 82px; border-radius: 50%; padding: 3px;
       background: linear-gradient(135deg, #d9bc82, #8c6930, #efe0bf);
-      box-shadow: 0 5px 14px rgba(61, 46, 28, 0.14);
-      margin-bottom: 12px;
-      flex-shrink: 0;
+      box-shadow: 0 5px 14px rgba(61, 46, 28, 0.14); margin-bottom: 12px; flex-shrink: 0;
     }
+    .avatar-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; background: var(--bg-panel); }
 
-    .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-      background: var(--bg-panel);
-    }
-
-    .link-title {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin-bottom: 3px;
-    }
-
+    .link-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
     .link-file {
-      font-size: 0.74rem;
-      color: var(--ultramarine);
-      background: rgba(40, 75, 110, 0.08);
-      padding: 2px 8px;
-      border-radius: 10px;
-      margin-bottom: 6px;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 0.73rem; color: var(--ultramarine); background: rgba(40, 75, 110, 0.08);
+      padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
+    .link-url { font-size: 0.72rem; color: var(--ink-muted); word-break: break-all; line-height: 1.3; }
+    .open-indicator { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-top: 8px; }
 
-    .link-url {
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      word-break: break-all;
-      line-height: 1.3;
-    }
+    .links-grid.list-mode { grid-template-columns: 1fr; gap: 10px; }
+    .links-grid.list-mode .link-card { flex-direction: row; text-align: left; padding: 12px 18px; gap: 16px; }
+    .links-grid.list-mode .avatar-frame { width: 56px; height: 56px; margin-bottom: 0; }
+    .links-grid.list-mode .card-body { flex: 1; min-width: 0; }
+    .links-grid.list-mode .link-file { display: inline-block; margin-bottom: 0; margin-left: 8px; }
+    .links-grid.list-mode .open-indicator { margin-top: 0; flex-shrink: 0; }
 
-    /* Dạng Danh sách (kiểu OTT cổ điển) */
-    .links-grid.list-mode {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--ink-muted); font-style: italic; }
 
-    .links-grid.list-mode .link-card {
-      flex-direction: row;
-      text-align: left;
-      padding: 12px 18px;
-      gap: 16px;
-    }
-
-    .links-grid.list-mode .avatar-frame {
-      width: 56px;
-      height: 56px;
-      margin-bottom: 0;
-    }
-
-    .links-grid.list-mode .card-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .links-grid.list-mode .link-file {
-      display: inline-block;
-      margin-bottom: 0;
-      margin-left: 8px;
-    }
-
-    .open-indicator {
-      font-size: 0.85rem;
-      color: var(--gold);
-      font-weight: 600;
-      margin-top: 8px;
-    }
-
-    .links-grid.list-mode .open-indicator {
-      margin-top: 0;
-      flex-shrink: 0;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--ink-muted);
-      font-style: italic;
-    }
-
-    /* Scrollbar tinh tế */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(138, 114, 77, 0.28);
-      border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(138, 114, 77, 0.45);
-    }
-
-    /* Responsive cho điện thoại & máy tính bảng */
     @media (max-width: 960px) {
-      .app-shell {
-        grid-template-columns: 1fr;
-      }
-      .ott-rail {
-        display: none;
-      }
+      .app-shell { grid-template-columns: 1fr; }
+      .ott-rail { display: none; }
       .sidebar {
-        position: fixed;
-        inset: 0 auto 0 0;
-        width: 300px;
-        max-width: 85vw;
-        z-index: 40;
-        transform: translateX(-100%);
-        transition: transform 0.25s ease;
-        box-shadow: 10px 0 30px rgba(0,0,0,0.18);
+        position: fixed; inset: 0 auto 0 0; width: 300px; max-width: 85vw; z-index: 40;
+        transform: translateX(-100%); transition: transform 0.25s ease; box-shadow: 10px 0 30px rgba(0,0,0,0.18);
       }
-      .sidebar.open {
-        transform: translateX(0);
-      }
-      .backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(45, 37, 30, 0.35);
-        z-index: 30;
-      }
-      .backdrop.show {
-        display: block;
-      }
-      .mobile-menu-btn {
-        display: grid;
-        place-items: center;
-      }
-      .stage-header {
-        padding: 12px 16px;
-      }
-      .stage-content {
-        padding: 16px;
-      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop { display: none; position: fixed; inset: 0; background: rgba(45, 37, 30, 0.35); z-index: 30; }
+      .backdrop.show { display: block; }
+      .mobile-menu-btn { display: grid; place-items: center; }
+      .stage-header { padding: 12px 16px; }
+      .stage-content { padding: 16px; }
     }
   </style>
 </head>
@@ -649,7 +272,6 @@
   <div class="backdrop" id="backdrop"></div>
 
   <div class="app-shell">
-    <!-- 1. Rail điều hướng nhanh bên trái (phong cách OTT) -->
     <aside class="ott-rail" aria-label="Điều hướng nhanh">
       <div class="brand-seal" title="Thư Viện Dụng Sự">D</div>
       <nav class="rail-nav" id="railNav"></nav>
@@ -658,7 +280,6 @@
       </div>
     </aside>
 
-    <!-- 2. Danh sách các mục Dụng Sự -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <h1 class="app-title">Thư Viện Dụng Sự</h1>
@@ -671,12 +292,11 @@
       <div class="category-list" id="categoryList"></div>
     </aside>
 
-    <!-- 3. Khung hiển thị link web qua icon / avatar -->
     <main class="main-stage">
       <header class="stage-header">
         <div class="stage-title-group">
           <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở danh mục">☰</button>
-          <div class="stage-avatar" id="stageAvatar">📜</div>
+          <div class="stage-avatar" id="stageAvatar">🗓️</div>
           <div>
             <h2 class="stage-heading" id="stageTitle">Lịch</h2>
             <p class="stage-meta" id="stageMeta">10 liên kết sẵn sàng</p>
@@ -698,7 +318,7 @@
       <section class="stage-content">
         <div class="gallery-intro">
           <span id="stageDescription"></span>
-          <span>Ảnh avatar tương ứng: <code id="stagePattern">lich1.jpg → lich10.jpg</code></span>
+          <span>Ảnh repo: <code id="stagePattern">https://vidu.github.io/image/lich1.jpg</code></span>
         </div>
         <div class="links-grid" id="linksGrid"></div>
       </section>
@@ -707,96 +327,190 @@
 
   <script>
     // =========================================================================
-    // CẤU HÌNH DỮ LIỆU — Bạn chỉ cần sửa BASE_URL & folder ảnh theo GitHub của bạn
+    // 1. REPO CHỨA ẢNH ICON / AVATAR (KHÔNG BAO GỒM DẤU / Ở CUỐI)
     // =========================================================================
-    const BASE_URL = "https://chudich.github.io/dungsu";
-    const AVATAR_DIR = "avatars/"; // Thư mục chứa các file .jpg trên GitHub (để "" nếu đặt cùng thư mục index.html)
+    const IMAGE_BASE_URL = "https://vidu.github.io/image";
 
-    // Danh sách 8 mục Dụng Sự — Mỗi mục tự động tạo 10 link tượng trưng & 10 tên avatar trùng tên
+    // =========================================================================
+    // 2. DANH SÁCH TÊN MỤC CON (GẬP/MỞ ĐƯỢC TRONG EDITOR — CHỈ SỬA `name` & `url`)
+    // =========================================================================
     const CATEGORIES = [
+      // #region LỊCH (lich1.jpg -> lich10.jpg)
       {
-        id: "lich",
-        name: "Lịch",
-        slug: "lich",
-        icon: "🗓️",
+        id: "lich", name: "Lịch", slug: "lich", icon: "🗓️",
         desc: "Âm lịch, tiết khí, can chi, tra cứu ngày giờ.",
-        palette: ["#284b6e", "#5b7c99"]
+        palette: ["#284b6e", "#5b7c99"],
+        items: [
+          { name: "Lịch 1",  url: "https://chudich.github.io/lich/ngulinh.html" },
+          { name: "Lịch 2",  url: "https://vidu.github.io/lich/lich2.html" },
+          { name: "Lịch 3",  url: "https://vidu.github.io/lich/lich3.html" },
+          { name: "Lịch 4",  url: "https://vidu.github.io/lich/lich4.html" },
+          { name: "Lịch 5",  url: "https://vidu.github.io/lich/lich5.html" },
+          { name: "Lịch 6",  url: "https://vidu.github.io/lich/lich6.html" }, // vd: "Lịch Travel"
+          { name: "Lịch 7",  url: "https://vidu.github.io/lich/lich7.html" },
+          { name: "Lịch 8",  url: "https://vidu.github.io/lich/lich8.html" },
+          { name: "Lịch 9",  url: "https://vidu.github.io/lich/lich9.html" },
+          { name: "Lịch 10", url: "https://vidu.github.io/lich/lich10.html" }
+        ]
       },
+      // #endregion
+
+      // #region DỊCH LÝ (dichly1.jpg -> dichly10.jpg)
       {
-        id: "dich-ly",
-        name: "Dịch Lý",
-        slug: "dichly",
-        icon: "☯️",
+        id: "dich-ly", name: "Dịch Lý", slug: "dichly", icon: "☯️",
         desc: "Kinh Dịch, Mai Hoa, Lục Hào và chiêm nghiệm.",
-        palette: ["#7d3230", "#b25e52"]
+        palette: ["#7d3230", "#b25e52"],
+        items: [
+          { name: "Dịch Lý 1",  url: "https://vidu.github.io/dichly/dichly1.html" },
+          { name: "Dịch Lý 2",  url: "https://vidu.github.io/dichly/dichly2.html" },
+          { name: "Dịch Lý 3",  url: "https://vidu.github.io/dichly/dichly3.html" },
+          { name: "Dịch Lý 4",  url: "https://vidu.github.io/dichly/dichly4.html" },
+          { name: "Dịch Lý 5",  url: "https://vidu.github.io/dichly/dichly5.html" },
+          { name: "Dịch Lý 6",  url: "https://vidu.github.io/dichly/dichly6.html" },
+          { name: "Dịch Lý 7",  url: "https://vidu.github.io/dichly/dichly7.html" },
+          { name: "Dịch Lý 8",  url: "https://vidu.github.io/dichly/dichly8.html" },
+          { name: "Dịch Lý 9",  url: "https://vidu.github.io/dichly/dichly9.html" },
+          { name: "Dịch Lý 10", url: "https://vidu.github.io/dichly/dichly10.html" }
+        ]
       },
+      // #endregion
+
+      // #region PHONG THỦY (phongthuy1.jpg -> phongthuy10.jpg)
       {
-        id: "phong-thuy",
-        name: "Phong Thủy",
-        slug: "phongthuy",
-        icon: "🧭",
+        id: "phong-thuy", name: "Phong Thủy", slug: "phongthuy", icon: "🧭",
         desc: "Loan đầu, lý khí, la kinh, tọa hướng & tu phương.",
-        palette: ["#4a6354", "#7b947e"]
+        palette: ["#4a6354", "#7b947e"],
+        items: [
+          { name: "Phong Thủy 1",  url: "https://vidu.github.io/phongthuy/phongthuy1.html" },
+          { name: "Phong Thủy 2",  url: "https://vidu.github.io/phongthuy/phongthuy2.html" },
+          { name: "Phong Thủy 3",  url: "https://vidu.github.io/phongthuy/phongthuy3.html" },
+          { name: "Phong Thủy 4",  url: "https://vidu.github.io/phongthuy/phongthuy4.html" },
+          { name: "Phong Thủy 5",  url: "https://vidu.github.io/phongthuy/phongthuy5.html" },
+          { name: "Phong Thủy 6",  url: "https://vidu.github.io/phongthuy/phongthuy6.html" },
+          { name: "Phong Thủy 7",  url: "https://vidu.github.io/phongthuy/phongthuy7.html" },
+          { name: "Phong Thủy 8",  url: "https://vidu.github.io/phongthuy/phongthuy8.html" },
+          { name: "Phong Thủy 9",  url: "https://vidu.github.io/phongthuy/phongthuy9.html" },
+          { name: "Phong Thủy 10", url: "https://vidu.github.io/phongthuy/phongthuy10.html" }
+        ]
       },
+      // #endregion
+
+      // #region DỤNG SỰ (dungsu1.jpg -> dungsu10.jpg)
       {
-        id: "dung-su",
-        name: "Dụng Sự",
-        slug: "dungsu",
-        icon: "📜",
+        id: "dung-su", name: "Dụng Sự", slug: "dungsu", icon: "📜",
         desc: "Trạch nhật, khảo sát công trình, ứng dụng thực tế.",
-        palette: ["#8c6239", "#c0935d"]
+        palette: ["#8c6239", "#c0935d"],
+        items: [
+          { name: "Dụng Sự 1",  url: "https://vidu.github.io/dungsu/dungsu1.html" },
+          { name: "Dụng Sự 2",  url: "https://vidu.github.io/dungsu/dungsu2.html" },
+          { name: "Dụng Sự 3",  url: "https://vidu.github.io/dungsu/dungsu3.html" },
+          { name: "Dụng Sự 4",  url: "https://vidu.github.io/dungsu/dungsu4.html" },
+          { name: "Dụng Sự 5",  url: "https://vidu.github.io/dungsu/dungsu5.html" },
+          { name: "Dụng Sự 6",  url: "https://vidu.github.io/dungsu/dungsu6.html" },
+          { name: "Dụng Sự 7",  url: "https://vidu.github.io/dungsu/dungsu7.html" },
+          { name: "Dụng Sự 8",  url: "https://vidu.github.io/dungsu/dungsu8.html" },
+          { name: "Dụng Sự 9",  url: "https://vidu.github.io/dungsu/dungsu9.html" },
+          { name: "Dụng Sự 10", url: "https://vidu.github.io/dungsu/dungsu10.html" }
+        ]
       },
+      // #endregion
+
+      // #region CHIÊM TINH - TAROT (tarot1.jpg -> tarot10.jpg)
       {
-        id: "chiem-tinh-tarot",
-        name: "Chiêm Tinh - Tarot",
-        slug: "tarot",
-        icon: "🌙",
+        id: "chiem-tinh-tarot", name: "Chiêm Tinh - Tarot", slug: "tarot", icon: "🌙",
         desc: "Chiêm tinh học, bản đồ sao và trải bài Tarot.",
-        palette: ["#4b426b", "#7c70a1"]
+        palette: ["#4b426b", "#7c70a1"],
+        items: [
+          { name: "Chiêm Tinh - Tarot 1",  url: "https://vidu.github.io/tarot/tarot1.html" },
+          { name: "Chiêm Tinh - Tarot 2",  url: "https://vidu.github.io/tarot/tarot2.html" },
+          { name: "Chiêm Tinh - Tarot 3",  url: "https://vidu.github.io/tarot/tarot3.html" },
+          { name: "Chiêm Tinh - Tarot 4",  url: "https://vidu.github.io/tarot/tarot4.html" },
+          { name: "Chiêm Tinh - Tarot 5",  url: "https://vidu.github.io/tarot/tarot5.html" },
+          { name: "Chiêm Tinh - Tarot 6",  url: "https://vidu.github.io/tarot/tarot6.html" },
+          { name: "Chiêm Tinh - Tarot 7",  url: "https://vidu.github.io/tarot/tarot7.html" },
+          { name: "Chiêm Tinh - Tarot 8",  url: "https://vidu.github.io/tarot/tarot8.html" },
+          { name: "Chiêm Tinh - Tarot 9",  url: "https://vidu.github.io/tarot/tarot9.html" },
+          { name: "Chiêm Tinh - Tarot 10", url: "https://vidu.github.io/tarot/tarot10.html" }
+        ]
       },
+      // #endregion
+
+      // #region DAPPS (dapps1.jpg -> dapps10.jpg)
       {
-        id: "dapps",
-        name: "Dapps",
-        slug: "dapps",
-        icon: "💠",
+        id: "dapps", name: "Dapps", slug: "dapps", icon: "💠",
         desc: "Công cụ web, ứng dụng nhỏ & tiện ích tương tác.",
-        palette: ["#2f6166", "#5c9296"]
+        palette: ["#2f6166", "#5c9296"],
+        items: [
+          { name: "Dapps 1",  url: "https://vidu.github.io/dapps/dapps1.html" },
+          { name: "Dapps 2",  url: "https://vidu.github.io/dapps/dapps2.html" },
+          { name: "Dapps 3",  url: "https://vidu.github.io/dapps/dapps3.html" },
+          { name: "Dapps 4",  url: "https://vidu.github.io/dapps/dapps4.html" },
+          { name: "Dapps 5",  url: "https://vidu.github.io/dapps/dapps5.html" },
+          { name: "Dapps 6",  url: "https://vidu.github.io/dapps/dapps6.html" },
+          { name: "Dapps 7",  url: "https://vidu.github.io/dapps/dapps7.html" },
+          { name: "Dapps 8",  url: "https://vidu.github.io/dapps/dapps8.html" },
+          { name: "Dapps 9",  url: "https://vidu.github.io/dapps/dapps9.html" },
+          { name: "Dapps 10", url: "https://vidu.github.io/dapps/dapps10.html" }
+        ]
       },
+      // #endregion
+
+      // #region HƯỚNG DẪN (huongdan1.jpg -> huongdan10.jpg)
       {
-        id: "huong-dan",
-        name: "Hướng Dẫn",
-        slug: "huongdan",
-        icon: "🕊️",
+        id: "huong-dan", name: "Hướng Dẫn", slug: "huongdan", icon: "🕊️",
         desc: "Ghi chú sử dụng, quy ước và tài liệu nhập môn.",
-        palette: ["#6e5c41", "#a38d69"]
+        palette: ["#6e5c41", "#a38d69"],
+        items: [
+          { name: "Hướng Dẫn 1",  url: "https://vidu.github.io/huongdan/huongdan1.html" },
+          { name: "Hướng Dẫn 2",  url: "https://vidu.github.io/huongdan/huongdan2.html" },
+          { name: "Hướng Dẫn 3",  url: "https://vidu.github.io/huongdan/huongdan3.html" },
+          { name: "Hướng Dẫn 4",  url: "https://vidu.github.io/huongdan/huongdan4.html" },
+          { name: "Hướng Dẫn 5",  url: "https://vidu.github.io/huongdan/huongdan5.html" },
+          { name: "Hướng Dẫn 6",  url: "https://vidu.github.io/huongdan/huongdan6.html" },
+          { name: "Hướng Dẫn 7",  url: "https://vidu.github.io/huongdan/huongdan7.html" },
+          { name: "Hướng Dẫn 8",  url: "https://vidu.github.io/huongdan/huongdan8.html" },
+          { name: "Hướng Dẫn 9",  url: "https://vidu.github.io/huongdan/huongdan9.html" },
+          { name: "Hướng Dẫn 10", url: "https://vidu.github.io/huongdan/huongdan10.html" }
+        ]
       },
+      // #endregion
+
+      // #region THƯ VIỆN (thuvien1.jpg -> thuvien10.jpg)
       {
-        id: "thu-vien",
-        name: "Thư Viện",
-        slug: "thuvien",
-        icon: "📚",
+        id: "thu-vien", name: "Thư Viện", slug: "thuvien", icon: "📚",
         desc: "Cổ tịch, sách tham khảo và lưu trữ tư liệu quý.",
-        palette: ["#5c3a31", "#946455"]
+        palette: ["#5c3a31", "#946455"],
+        items: [
+          { name: "Thư Viện 1",  url: "https://vidu.github.io/thuvien/thuvien1.html" },
+          { name: "Thư Viện 2",  url: "https://vidu.github.io/thuvien/thuvien2.html" },
+          { name: "Thư Viện 3",  url: "https://vidu.github.io/thuvien/thuvien3.html" },
+          { name: "Thư Viện 4",  url: "https://vidu.github.io/thuvien/thuvien4.html" },
+          { name: "Thư Viện 5",  url: "https://vidu.github.io/thuvien/thuvien5.html" },
+          { name: "Thư Viện 6",  url: "https://vidu.github.io/thuvien/thuvien6.html" },
+          { name: "Thư Viện 7",  url: "https://vidu.github.io/thuvien/thuvien7.html" },
+          { name: "Thư Viện 8",  url: "https://vidu.github.io/thuvien/thuvien8.html" },
+          { name: "Thư Viện 9",  url: "https://vidu.github.io/thuvien/thuvien9.html" },
+          { name: "Thư Viện 10", url: "https://vidu.github.io/thuvien/thuvien10.html" }
+        ]
       }
+      // #endregion
     ];
 
-    // Sinh 10 mục con tượng trưng cho từng Dụng Sự (vd: phongthuy1.html -> phongthuy1.jpg)
+    const cleanImageBase = IMAGE_BASE_URL.replace(/\/+$/, "");
+
     CATEGORIES.forEach(cat => {
-      cat.items = Array.from({ length: 10 }, (_, idx) => {
+      cat.items = cat.items.map((item, idx) => {
         const num = idx + 1;
-        const fileName = `${cat.slug}${num}.html`;
         const avatarName = `${cat.slug}${num}.jpg`;
         return {
-          title: `${cat.name} ${num}`,
-          fileName,
+          ...item,
+          num,
           avatarName,
-          avatarSrc: `${AVATAR_DIR}${avatarName}`,
-          url: `${BASE_URL}${fileName}`
+          avatarSrc: `${cleanImageBase}/${avatarName}`
         };
       });
     });
 
-    // Tạo ảnh SVG dự phòng theo phong cách khung tranh cổ nếu chưa upload file .jpg thật
     function makeFallbackAvatar(text, colorA, colorB) {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -814,13 +528,11 @@
       return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
     }
 
-    // Trạng thái ứng dụng
     let activeCategoryId = CATEGORIES[0].id;
     let searchQuery = "";
-    let viewMode = "grid"; // "grid" | "list"
+    let viewMode = "grid";
     let showAllMode = false;
 
-    // Tham chiếu DOM
     const railNav = document.getElementById("railNav");
     const categoryList = document.getElementById("categoryList");
     const linksGrid = document.getElementById("linksGrid");
@@ -842,12 +554,9 @@
       railNav.innerHTML = CATEGORIES.map(cat => `
         <button
           class="rail-btn ${!showAllMode && cat.id === activeCategoryId ? "active" : ""}"
-          data-id="${cat.id}"
-          title="${cat.name}"
-          aria-label="${cat.name}"
+          data-id="${cat.id}" title="${cat.name}" aria-label="${cat.name}"
         >${cat.icon}</button>
       `).join("");
-
       railNav.querySelectorAll(".rail-btn").forEach(btn => {
         btn.addEventListener("click", () => selectCategory(btn.dataset.id));
       });
@@ -859,10 +568,7 @@
         !q ||
         cat.name.toLowerCase().includes(q) ||
         cat.desc.toLowerCase().includes(q) ||
-        cat.items.some(item =>
-          item.title.toLowerCase().includes(q) ||
-          item.fileName.toLowerCase().includes(q)
-        )
+        cat.items.some(item => item.name.toLowerCase().includes(q) || item.url.toLowerCase().includes(q))
       );
 
       categoryList.innerHTML = filtered.map(cat => `
@@ -877,40 +583,33 @@
       `).join("");
 
       categoryList.querySelectorAll(".category-item").forEach(el => {
-        el.addEventListener("click", () => {
-          selectCategory(el.dataset.id);
-          closeMobileSidebar();
-        });
+        el.addEventListener("click", () => { selectCategory(el.dataset.id); closeMobileSidebar(); });
       });
     }
 
     function renderStage() {
       const targetAttr = openNewTab.checked ? 'target="_blank" rel="noopener noreferrer"' : "";
       const q = searchQuery.trim().toLowerCase();
-
       let itemsToRender = [];
+
       if (showAllMode) {
         stageAvatar.textContent = "✦";
         stageTitle.textContent = "Tất cả Dụng Sự";
-        stageDescription.textContent = "Toàn bộ 80 liên kết từ 8 mục Dụng Sự được quy tụ trên một không gian.";
-        stagePattern.textContent = "[tenmuc]1.jpg → [tenmuc]10.jpg";
-        CATEGORIES.forEach(cat => {
-          cat.items.forEach(item => itemsToRender.push({ ...item, cat }));
-        });
+        stageDescription.textContent = "Toàn bộ 80 liên kết từ 8 mục Dụng Sự.";
+        stagePattern.textContent = `${cleanImageBase}/[muc]1.jpg → 10.jpg`;
+        CATEGORIES.forEach(cat => cat.items.forEach(item => itemsToRender.push({ ...item, cat })));
       } else {
         const cat = CATEGORIES.find(c => c.id === activeCategoryId) || CATEGORIES[0];
         stageAvatar.textContent = cat.icon;
         stageTitle.textContent = cat.name;
         stageDescription.textContent = cat.desc;
-        stagePattern.textContent = `${cat.slug}1.jpg → ${cat.slug}10.jpg`;
+        stagePattern.textContent = `${cleanImageBase}/${cat.slug}1.jpg → ${cat.slug}10.jpg`;
         itemsToRender = cat.items.map(item => ({ ...item, cat }));
       }
 
       if (q) {
         itemsToRender = itemsToRender.filter(i =>
-          i.title.toLowerCase().includes(q) ||
-          i.fileName.toLowerCase().includes(q) ||
-          i.cat.name.toLowerCase().includes(q)
+          i.name.toLowerCase().includes(q) || i.url.toLowerCase().includes(q) || i.cat.name.toLowerCase().includes(q)
         );
       }
 
@@ -918,7 +617,7 @@
       linksGrid.className = `links-grid ${viewMode === "list" ? "list-mode" : ""}`;
 
       if (!itemsToRender.length) {
-        linksGrid.innerHTML = `<div class="empty-state">Không tìm thấy liên kết nào khớp với từ khóa "${searchQuery}".</div>`;
+        linksGrid.innerHTML = `<div class="empty-state">Không tìm thấy liên kết nào khớp với "${searchQuery}".</div>`;
         return;
       }
 
@@ -928,15 +627,11 @@
         return `
           <a class="link-card" href="${item.url}" ${targetAttr} title="Mở ${item.url}">
             <div class="avatar-frame">
-              <img
-                src="${item.avatarSrc}"
-                alt="${item.avatarName}"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='${fallback}';"
-              />
+              <img src="${item.avatarSrc}" alt="${item.avatarName}" loading="lazy"
+                   onerror="this.onerror=null;this.src='${fallback}';" />
             </div>
             <div class="card-body">
-              <div class="link-title">${item.title}</div>
+              <div class="link-title">${item.name}</div>
               <span class="link-file">${item.avatarName}</span>
               <div class="link-url">${item.url}</div>
             </div>
@@ -946,58 +641,18 @@
       }).join("");
     }
 
-    function selectCategory(id) {
-      showAllMode = false;
-      activeCategoryId = id;
-      renderRail();
-      renderSidebar();
-      renderStage();
-    }
+    function selectCategory(id) { showAllMode = false; activeCategoryId = id; renderRail(); renderSidebar(); renderStage(); }
+    function openMobileSidebar() { sidebar.classList.add("open"); backdrop.classList.add("show"); }
+    function closeMobileSidebar() { sidebar.classList.remove("open"); backdrop.classList.remove("show"); }
 
-    function openMobileSidebar() {
-      sidebar.classList.add("open");
-      backdrop.classList.add("show");
-    }
-
-    function closeMobileSidebar() {
-      sidebar.classList.remove("open");
-      backdrop.classList.remove("show");
-    }
-
-    // Sự kiện tương tác
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderSidebar();
-      renderStage();
-    });
-
+    searchInput.addEventListener("input", e => { searchQuery = e.target.value; renderSidebar(); renderStage(); });
     openNewTab.addEventListener("change", renderStage);
-
-    gridViewBtn.addEventListener("click", () => {
-      viewMode = "grid";
-      gridViewBtn.classList.add("active");
-      listViewBtn.classList.remove("active");
-      renderStage();
-    });
-
-    listViewBtn.addEventListener("click", () => {
-      viewMode = "list";
-      listViewBtn.classList.add("active");
-      gridViewBtn.classList.remove("active");
-      renderStage();
-    });
-
-    toggleAllBtn.addEventListener("click", () => {
-      showAllMode = !showAllMode;
-      renderRail();
-      renderSidebar();
-      renderStage();
-    });
-
+    gridViewBtn.addEventListener("click", () => { viewMode = "grid"; gridViewBtn.classList.add("active"); listViewBtn.classList.remove("active"); renderStage(); });
+    listViewBtn.addEventListener("click", () => { viewMode = "list"; listViewBtn.classList.add("active"); gridViewBtn.classList.remove("active"); renderStage(); });
+    toggleAllBtn.addEventListener("click", () => { showAllMode = !showAllMode; renderRail(); renderSidebar(); renderStage(); });
     mobileMenuBtn.addEventListener("click", openMobileSidebar);
     backdrop.addEventListener("click", closeMobileSidebar);
 
-    // Khởi chạy lần đầu
     renderRail();
     renderSidebar();
     renderStage();
